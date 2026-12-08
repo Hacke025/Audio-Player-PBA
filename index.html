@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141619">
+  <title>Auralis — Your music, your space</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Auralis home"><span class="brand-mark">♫</span><span>AURALIS</span></a>
+      <p class="nav-label">LIBRARY</p>
+      <button class="nav-item active" data-view="library"><span>▤</span> Your library</button>
+      <button class="nav-item" data-view="queue"><span>☷</span> Play queue</button>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="status-dot"></span><div><strong>Local playback</strong><small>Your files stay on this device</small></div></div>
+        <button class="import-button" id="import-button">＋ Import music folder</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR PERSONAL MUSIC SPACE</p><h1 id="page-title">Your library</h1></div>
+        <div class="top-actions"><span class="local-pill">● OFFLINE-READY</span></div>
+      </header>
+
+      <section class="welcome-panel">
+        <div class="welcome-copy"><p class="eyebrow">MADE FOR YOUR SOUND</p><h2>Your music.<br><span>Your space.</span></h2><p>Bring your own collection. Auralis keeps playback simple, personal, and local.</p><button class="primary-button" id="welcome-import">Choose music folder <span>↗</span></button></div>
+        <div class="sound-art" aria-hidden="true"><div class="record"><div class="record-center">A</div></div><div class="sound-line"></div></div>
+      </section>
+
+      <section class="library-section" id="library-view">
+        <div class="section-heading"><div><p class="eyebrow">COLLECTION</p><h2>All tracks <span id="track-count">0</span></h2></div><input id="search-input" class="search-input" type="search" placeholder="Search your music…" aria-label="Search tracks"></div>
+        <div class="track-list" id="track-list"><div class="empty-state"><div class="empty-icon">♫</div><h3>Your library is waiting</h3><p>Import a music folder to see your tracks here.</p><button class="text-button" id="empty-import">Select a folder →</button></div></div>
+      </section>
+      <section class="library-section hidden" id="queue-view"><div class="section-heading"><div><p class="eyebrow">UP NEXT</p><h2>Play queue</h2></div></div><div id="queue-list" class="track-list"><p class="muted">Play a track to start your queue.</p></div></section>
+    </main>
+  </div>
+
+  <footer class="player-bar">
+    <div class="now-playing"><div class="mini-art">♫</div><div class="now-copy"><strong id="now-title">Nothing playing</strong><small id="now-artist">Choose a track from your library</small></div></div>
+    <div class="player-controls"><div class="control-buttons"><button id="previous-button" aria-label="Previous track">↶</button><button id="play-button" class="play-button" aria-label="Play">▶</button><button id="next-button" aria-label="Next track">↷</button></div><div class="timeline"><span id="current-time">0:00</span><input id="seek-bar" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="duration">0:00</span></div></div>
+    <div class="volume-area"><span>♫</span><input id="volume-bar" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+  </footer>
+  <input id="folder-fallback" type="file" webkitdirectory directory multiple hidden>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
