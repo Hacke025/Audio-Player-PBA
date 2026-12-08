@@ -8,8 +8,9 @@ const library = new MusicLibrary();
 const player = new AudioPlayer();
 const ui = new AuralisInterface({ playlist, player, onPlay: (track) => player.play(track) });
 
-const importButtons = ["#import-button", "#welcome-import", "#empty-import"];
+const importButtons = ["#import-button", "#empty-import"];
 const fallbackInput = document.querySelector("#folder-fallback");
+const backdrop = document.querySelector("#playlist-backdrop");
 
 async function importFolder() {
   try {
@@ -28,6 +29,15 @@ async function importFolder() {
   }
 }
 
+function openPlaylist() {
+  backdrop.classList.remove("hidden");
+  document.querySelector("#close-playlist").focus();
+}
+function closePlaylist() {
+  backdrop.classList.add("hidden");
+  document.querySelector("#open-playlist").focus();
+}
+
 importButtons.forEach((selector) => document.querySelector(selector).addEventListener("click", importFolder));
 fallbackInput.addEventListener("change", () => {
   const tracks = library.importFileList(fallbackInput.files);
@@ -37,6 +47,17 @@ fallbackInput.addEventListener("change", () => {
 });
 
 document.querySelector("#search-input").addEventListener("input", (event) => ui.render(event.target.value));
+document.querySelector("#open-playlist").addEventListener("click", openPlaylist);
+document.querySelector("#close-playlist").addEventListener("click", closePlaylist);
+backdrop.addEventListener("click", (event) => { if (event.target === backdrop) closePlaylist(); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !backdrop.classList.contains("hidden")) closePlaylist(); });
+document.querySelector("#shuffle-button").addEventListener("click", async () => {
+  try {
+    await ui.shuffleAndPlay();
+  } catch (error) {
+    alert("A song in the shuffled playlist could not be played.");
+  }
+});
 document.querySelector("#play-button").addEventListener("click", async () => {
   try {
     if (!player.currentTrack) {
@@ -54,14 +75,6 @@ document.querySelector("#volume-bar").addEventListener("input", (event) => playe
 player.onTimeUpdate = (current, duration) => ui.updateProgress(current, duration);
 player.onMetadata = () => ui.render(document.querySelector("#search-input").value);
 player.onEnded = () => ui.next().catch(() => ui.setPlaying(false));
-
-document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => {
-  document.querySelectorAll("[data-view]").forEach((item) => item.classList.toggle("active", item === button));
-  const queue = button.dataset.view === "queue";
-  document.querySelector("#library-view").classList.toggle("hidden", queue);
-  document.querySelector("#queue-view").classList.toggle("hidden", !queue);
-  document.querySelector("#page-title").textContent = queue ? "Play queue" : "Your library";
-}));
 
 if (!window.isSecureContext) {
   console.warn("Auralis folder access requires a secure context such as GitHub Pages HTTPS or localhost.");
