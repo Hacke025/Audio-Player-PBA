@@ -1,5 +1,5 @@
 export class Playlist {
-  constructor(name = "All tracks") {
+  constructor(name = "All songs") {
     this.name = name;
     this.audioList = [];
   }
@@ -28,5 +28,10 @@ export class Playlist {
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  shuffle() {
+    this.audioList = this.shuffled();
+    return this.audioList;
   }
 }
