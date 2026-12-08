@@ -4,7 +4,14 @@ export class AudioPlayer {
     this.currentTrack = null;
     this.onTimeUpdate = null;
     this.onEnded = null;
+    this.onMetadata = null;
     this.element.addEventListener("timeupdate", () => this.onTimeUpdate?.(this.element.currentTime, this.element.duration));
+    this.element.addEventListener("loadedmetadata", () => {
+      if (this.currentTrack && Number.isFinite(this.element.duration)) {
+        this.currentTrack.durationSeconds = this.element.duration;
+        this.onMetadata?.(this.currentTrack);
+      }
+    });
     this.element.addEventListener("ended", () => this.onEnded?.());
     this.element.volume = 0.8;
   }
