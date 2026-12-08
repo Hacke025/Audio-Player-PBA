@@ -53,3 +53,88 @@ body[data-theme="night"] .close-playlist{background:#294852;color:#a8e0df}
 body[data-theme="night"] .playlist-tracks .track-row:hover{background:#ffffff0d}
 @media(max-width:760px){.header-actions{gap:7px}.theme-button,.shuffle-button{padding:10px 9px;font-size:11px}}
 @media(max-width:420px){.header-actions{flex-direction:column;align-items:stretch}.theme-button,.shuffle-button{padding:8px 9px}}
+
+/* Night mode: complete surface and contrast pass */
+body[data-theme="night"] {
+  color-scheme: dark;
+  --ink: #e7f0f2;
+  --muted: #a5bbc2;
+  --sea: #5baeb4;
+  --deep: #79c7ca;
+  --coral: #f3a18a;
+  --line: #3b5661;
+  background: radial-gradient(ellipse at 78% 4%, #304a55 0, transparent 31%),
+              linear-gradient(145deg, #101f29 0%, #172d38 52%, #203641 100%);
+}
+body[data-theme="night"] .sidebar,
+body[data-theme="night"] .player-bar {
+  background-color: #142630;
+  border-color: #ffffff20;
+}
+body[data-theme="night"] .sidebar { background-image: linear-gradient(145deg, #172d37f5, #12232df5); }
+body[data-theme="night"] .brand,
+body[data-theme="night"] .topbar h1,
+body[data-theme="night"] .section-heading h2,
+body[data-theme="night"] .empty-state h3,
+body[data-theme="night"] .track-meta strong,
+body[data-theme="night"] .now-copy strong,
+body[data-theme="night"] .playlist-heading h2 { color: var(--ink); }
+body[data-theme="night"] .eyebrow,
+body[data-theme="night"] .nav-label,
+body[data-theme="night"] .subtitle,
+body[data-theme="night"] .local-note small,
+body[data-theme="night"] .track-meta small,
+body[data-theme="night"] .track-duration,
+body[data-theme="night"] .track-number,
+body[data-theme="night"] .now-copy small,
+body[data-theme="night"] .timeline,
+body[data-theme="night"] .muted { color: var(--muted); }
+body[data-theme="night"] .brand-mark {
+  background: linear-gradient(145deg, #367f88, #4d9c91);
+  color: #f2ffff;
+}
+body[data-theme="night"] .nav-item { color: #b6cbd0; }
+body[data-theme="night"] .nav-item:hover,
+body[data-theme="night"] .nav-item.active { background: #294650; color: #f1f8f8; }
+body[data-theme="night"] .nav-count { background: #493e3a; color: #ffd0b3; }
+body[data-theme="night"] .local-note { color: var(--ink); }
+body[data-theme="night"] .import-button { background: #347f89; color: #f4ffff; }
+body[data-theme="night"] .import-button:hover { background: #42949d; }
+body[data-theme="night"] .shuffle-button { background: #e99a83; color: #352b2b; }
+body[data-theme="night"] .shuffle-button:hover { background: #f3aa92; }
+body[data-theme="night"] .theme-button {
+  background: #263e49; border-color: #49636e; color: #edf7f8;
+}
+body[data-theme="night"] .theme-button:hover { background: #34515d; }
+body[data-theme="night"] .search-input {
+  background: #203943; border-color: #49636e; color: #edf7f8;
+}
+body[data-theme="night"] .search-input::placeholder { color: #9bb1ba; }
+body[data-theme="night"] .search-input:focus { background: #263f49; border-color: #79c7ca; }
+body[data-theme="night"] .track-list,
+body[data-theme="night"] .track-row,
+body[data-theme="night"] .playlist-heading { border-color: #ffffff1c; }
+body[data-theme="night"] .track-row:hover { background: #ffffff0d; }
+body[data-theme="night"] .track-row.is-current { background: #294b4c; }
+body[data-theme="night"] .track-play { background: #4a3d3b; color: #ffc0a8; }
+body[data-theme="night"] .track-play:hover { background: var(--coral); color: #26343a; }
+body[data-theme="night"] .empty-icon { color: #e9b66f; }
+body[data-theme="night"] .text-button { color: #91d8d6; }
+body[data-theme="night"] .mini-art { border-color: #49636e; }
+body[data-theme="night"] .control-buttons button { color: #c0d5d9; }
+body[data-theme="night"] .control-buttons .play-button { background: var(--coral); color: #26343a; }
+body[data-theme="night"] .timeline input,
+body[data-theme="night"] .volume-area input { accent-color: #79c7ca; }
+body[data-theme="night"] .volume-area { color: #9bd8d8; }
+body[data-theme="night"] .playlist-backdrop { background: #07151de8; }
+body[data-theme="night"] .playlist-popover {
+  background: #192f39; border-color: #49636e; color: var(--ink);
+  box-shadow: 0 20px 70px #00000080;
+}
+body[data-theme="night"] .close-playlist { background: #294852; color: #b7e9e7; }
+body[data-theme="night"] button:focus-visible,
+body[data-theme="night"] input:focus-visible {
+  outline: 2px solid #8bd9d7;
+  outline-offset: 3px;
+}
+
