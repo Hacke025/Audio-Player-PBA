@@ -52,6 +52,7 @@ document.querySelector("#previous-button").addEventListener("click", () => ui.pr
 document.querySelector("#seek-bar").addEventListener("input", (event) => player.seek(Number(event.target.value)));
 document.querySelector("#volume-bar").addEventListener("input", (event) => player.setVolume(event.target.value));
 player.onTimeUpdate = (current, duration) => ui.updateProgress(current, duration);
+player.onMetadata = () => ui.render(document.querySelector("#search-input").value);
 player.onEnded = () => ui.next().catch(() => ui.setPlaying(false));
 
 document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => {
