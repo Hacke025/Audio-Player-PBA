@@ -9,6 +9,20 @@ const player = new AudioPlayer();
 const ui = new AuralisInterface({ playlist, player, onPlay: (track) => player.play(track) });
 const fallbackInput = document.querySelector("#folder-fallback");
 const backdrop = document.querySelector("#playlist-backdrop");
+const themeToggle = document.querySelector("#theme-toggle");
+
+function applyTheme(isNight) {
+  document.body.dataset.theme = isNight ? "night" : "day";
+  themeToggle.setAttribute("aria-pressed", String(isNight));
+  themeToggle.innerHTML = isNight ? "☀ <span>Day mode</span>" : "☾ <span>Night mode</span>";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isNight ? "#142a35" : "#c8eeee");
+  try { localStorage.setItem("auralis-theme", isNight ? "night" : "day"); } catch {}
+}
+
+let savedTheme = "day";
+try { savedTheme = localStorage.getItem("auralis-theme") || "day"; } catch {}
+applyTheme(savedTheme === "night");
+themeToggle.addEventListener("click", () => applyTheme(document.body.dataset.theme !== "night"));
 
 async function importFolder() {
   try {
